@@ -1,0 +1,18 @@
+{
+  "name": "otc-dose",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "catalog": "node scripts/build-catalog.mjs",
+    "seed": "node scripts/build-seed.mjs",
+    "test": "node --test test/*.test.mjs",
+    "dev": "wrangler dev",
+    "db:local": "wrangler d1 migrations apply otc-dose --local",
+    "db:remote": "wrangler d1 migrations apply otc-dose --remote",
+    "deploy": "wrangler deploy",
+    "deploy:embedded": "node scripts/build-embedded.mjs && wrangler deploy -c wrangler.embedded.jsonc"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
